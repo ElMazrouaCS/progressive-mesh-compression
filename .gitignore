@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+out/
+*.pmc
+*.obja
+.vscode/
+.idea/
+.DS_Store
+# OBJA reference files, copied locally (see README)
+obja.py
+server.py
+decimate.py

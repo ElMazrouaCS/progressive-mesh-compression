@@ -1,0 +1,7 @@
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+pytest>=7
+# optional: interactive viewer (tools/view_pmc.py)
+glfw>=2.5
+PyOpenGL>=3.1
