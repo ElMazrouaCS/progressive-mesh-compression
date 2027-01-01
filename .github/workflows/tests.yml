@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy matplotlib pytest pyflakes
+      - name: Lint
+        run: python -m pyflakes main.py io_utils.py mesh.py predict.py coloring.py decimation.py levels.py decoder.py bitstream.py obja_writer.py evaluate.py tools tests
+      - name: Run tests
+        run: python -m pytest tests -q
+      - name: End-to-end run
+        run: python main.py models/test/torus.obj --no-eval
